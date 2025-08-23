@@ -1,0 +1,84 @@
+use serde::{Serialize, Deserialize};
+use errors::{PasswordError}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PasswordConfig {
+  pub length: usize,
+  pub include_uppercase: bool,
+  pub include_lowercase: bool,
+  pub include_numbers: bool,
+  pub include_symbols: bool,
+  pub exclude_ambiguous: bool,
+  pub exclude_similar: bool,
+  pub require_each_type: bool
+}
+
+impl Default for PasswordConfig {
+  fn default() -> Self {
+    Self {
+      length: 16,
+      include_uppercase: true,
+      include_lowercase: true,
+      include_numbers: true,
+      include_symbols: true,
+      exclude_ambiguous: false,
+      exclude_similar: false,
+      require_each_type: false
+    }
+  }
+}
+
+impl PasswordConfig {
+  pub fn new(length: usize) -> Self {
+    Self {
+      length,
+      ..Default::default()
+    }
+  }
+
+  pub fn with_length(mut self, length: usize) -> Self {
+    self.length = length;
+    self
+  }
+
+  pub fn with_uppercase(mut self, include: bool) -> Self {
+    self.include_uppercase = include;
+    self
+  }
+
+  pub fn with_lowercase(mut self, include: bool) -> Self {
+    self.include_lowercase = include;
+    self
+  }
+
+  pub fn with_numbers(mut self, include: bool) -> Self {
+    self.include_numbers = include;
+    self
+  }
+
+  pub fn with_symbols(mut self, include: bool) -> Self {
+        self.include_symbols = include;
+        self
+    }
+
+  pub fn with_exclude_ambiguous(mut self, exclude: bool) -> Self {
+      self.exclude_ambiguous = exclude;
+      self
+  }
+
+  pub fn with_exclude_similar(mut self, exclude: bool) -> Self {
+      self.exclude_similar = exclude;
+      self
+  }
+
+  pub fn with_require_each_type(mut self, require: bool) -> Self {
+      self.require_each_type = require;
+      self
+  }
+
+  pub fn validate(&self) -> Result<()> {
+    if self.length == 0 {
+      return Err(PasswordError::InvalidConfig("Password length mut be greater than zero"))
+    }
+  }
+}

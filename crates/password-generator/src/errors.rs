@@ -1,0 +1,8 @@
+#[derive(Debug, thiserror::Error)]
+pub enum PasswordError {
+  #[error("Invalid password configuration: {0}")]
+  InvalidConfig(String),
+
+  #[error("Password generation failed: {0}")]
+  GenerationError(String)
+}
