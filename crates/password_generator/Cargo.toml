@@ -1,5 +1,5 @@
 [package]
-name = "password-generator"
+name = "password_generator"
 description = "A secure password generation and management library"
 version = "0.1.0"
 edition = "2024"
@@ -9,5 +9,5 @@ name = "password_generator"
 path = "src/lib.rs"
 
 [dependencies]
-serde = { version = "1.0.219", features = ["derive"] }
-thiserror = "2.0.16"
+serde = { workspace = true }
+thiserror = { workspace = true }

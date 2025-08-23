@@ -1,5 +1,5 @@
 use serde::{Serialize, Deserialize};
-use errors::{PasswordError}
+use crate::errors::{PasswordError};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PasswordConfig {
@@ -76,9 +76,19 @@ impl PasswordConfig {
       self
   }
 
-  pub fn validate(&self) -> Result<()> {
+  pub fn validate(&self) -> Result<(), PasswordError> {
     if self.length == 0 {
-      return Err(PasswordError::InvalidConfig("Password length mut be greater than zero"))
+      return Err(PasswordError::LengthTooShort)
     }
+
+    if self.length > 128 {
+      return Err(PasswordError::LengthTooLong)
+    }
+
+    if self.require_each_type && (!self.include_uppercase || !self.include_lowercase || !self.include_numbers || !self.include_symbols) {
+      return Err(PasswordError::InvalidConfig("You've enabled `require_each_type`, but have also excluded one or more character sets.".to_string()));
+    }
+
+    Ok(())
   }
 }

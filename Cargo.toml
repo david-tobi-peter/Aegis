@@ -1,8 +1,18 @@
+[package]
+name = "aegis"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+password_generator = { path = "crates/password_generator" }
+serde = { workspace = true }
+thiserror = { workspace = true }
+
 [workspace]
 resolver = "2"
 members = [
-  ".",
-  "crates/password-generator"
+    ".",
+    "crates/password_generator",
 ]
 
 [workspace.package]
@@ -11,4 +21,6 @@ edition = "2021"
 license = "MIT OR Apache-2.0"
 authors = ["David <davidoluwatobi41@gmail.com>"]
 
-password-generator = { path = "crates/password-generator" }
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "1.0"

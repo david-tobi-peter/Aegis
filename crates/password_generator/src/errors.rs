@@ -4,5 +4,11 @@ pub enum PasswordError {
   InvalidConfig(String),
 
   #[error("Password generation failed: {0}")]
-  GenerationError(String)
+  GenerationError(String),
+
+  #[error("Password length must be greater than 0")]
+  LengthTooShort,
+
+  #[error("Password length must be less than or equal to 128")]
+  LengthTooLong
 }
