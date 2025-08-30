@@ -5,6 +5,7 @@ edition = "2021"
 
 [dependencies]
 password_generator = { path = "crates/password_generator" }
+rand = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
 
@@ -24,3 +25,4 @@ authors = ["David <davidoluwatobi41@gmail.com>"]
 [workspace.dependencies]
 serde = { version = "1.0", features = ["derive"] }
 thiserror = "1.0"
+rand = "0.9.2"

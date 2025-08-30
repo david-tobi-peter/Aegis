@@ -1,4 +1,5 @@
 use serde::{Serialize, Deserialize};
+use rand::{seq::SliceRandom, prelude::IndexedRandom};
 use crate::errors::{PasswordError};
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -89,10 +90,60 @@ impl PasswordConfig {
       return Err(PasswordError::InvalidConfig("You've enabled `require_each_type`, but have also excluded one or more character sets.".to_string()));
     }
 
+    if !self.include_uppercase && !self.include_lowercase && !self.include_numbers && !self.include_symbols {
+      return Err(PasswordError::InvalidConfig("At least one character type must be included.".to_string()));
+    }
+
     Ok(())
   }
-}
 
+  pub fn generate(&self) -> Result<String, PasswordError> {
+    self.validate()?;
+
+    let mut password: Vec<char> = Vec::new();
+    let mut rng = rand::rng();
+
+    let require_all = self.require_each_type;
+    let include_uppercase = self.include_uppercase || require_all;
+    let include_lowercase = self.include_lowercase || require_all;
+    let include_numbers = self.include_numbers || require_all;
+    let include_symbols = self.include_symbols || require_all;
+
+    let uppercase_chars: Vec<char> = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".chars().collect();
+    let lowercase_chars: Vec<char> = "abcdefghijklmnopqrstuvwxyz".chars().collect();
+    let number_chars: Vec<char> = "0123456789".chars().collect();
+    let symbol_chars: Vec<char> = "!@#$%^&*()_+-=[]{}|;':\",.<>/?`~".chars().collect();
+ 
+    if include_uppercase {
+      password.push(*uppercase_chars.choose(&mut rng).unwrap());
+    }
+    if include_lowercase {
+      password.push(*lowercase_chars.choose(&mut rng).unwrap());
+    }
+    if include_numbers {
+      password.push(*number_chars.choose(&mut rng).unwrap());
+    }
+    if include_symbols {
+      password.push(*symbol_chars.choose(&mut rng).unwrap());
+    }
+
+    let mut full_char_set = Vec::new();
+    if include_uppercase { full_char_set.extend_from_slice(&uppercase_chars); }
+    if include_lowercase { full_char_set.extend_from_slice(&lowercase_chars); }
+    if include_numbers { full_char_set.extend_from_slice(&number_chars); }
+    if include_symbols { full_char_set.extend_from_slice(&symbol_chars); }
+
+    let remaining_length = self.length.saturating_sub(password.len());
+    for _ in 0..remaining_length {
+      let random_char = *full_char_set.choose(&mut rng).unwrap();
+        password.push(random_char);
+    }
+
+    password.shuffle(&mut rng);
+
+    Ok(password.into_iter().collect())
+  }
+}
 
 #[cfg(test)]
 mod tests {

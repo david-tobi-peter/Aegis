@@ -1,12 +1,21 @@
-use password_generator::types::PasswordConfig;
+use password_generator::{types::PasswordConfig};
 
 fn main() {
     let config = PasswordConfig::default()
-        .with_length(24)
-        .with_uppercase(true);
+        .with_length(15)
+        .with_require_each_type(false)
+        .with_uppercase(true)
+        .with_symbols(true) 
+        .with_lowercase(true)
+        .with_numbers(true);
 
     match config.validate() {
         Ok(_) => println!("Configuration is valid!"),
         Err(e) => eprintln!("Configuration error: {}", e),
+    }
+
+    match config.generate() {
+        Ok(password) =>  println!("Generated password: {}", password),
+        Err(err) => eprintln!("Password generation error: {}", err),
     }
 }
