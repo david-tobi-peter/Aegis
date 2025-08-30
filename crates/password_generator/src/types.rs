@@ -92,3 +92,28 @@ impl PasswordConfig {
     Ok(())
   }
 }
+
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+  use crate::errors::PasswordError;
+
+  #[test]
+  fn validate_valid_config() {
+    let config = PasswordConfig::default();
+
+    assert!(config.validate().is_ok());
+  }
+
+  #[test]
+  fn validate_password_length_too_short() {
+    let mut config = PasswordConfig::default();
+    config.length = 0;
+
+    let validation = config.validate();
+
+    assert!(validation.is_err());
+    assert_eq!(validation.unwrap_err(), PasswordError::LengthTooShort);
+  }
+}

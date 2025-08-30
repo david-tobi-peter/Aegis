@@ -1,4 +1,4 @@
-#[derive(Debug, thiserror::Error)]
+#[derive(Debug, thiserror::Error, PartialEq)]
 pub enum PasswordError {
   #[error("Invalid password configuration: {0}")]
   InvalidConfig(String),
