@@ -19,3 +19,6 @@ path = "src/lib.rs"
 serde = { workspace = true }
 thiserror = { workspace = true }
 rand = { workspace = true }
+
+[package.metadata.docs.rs]
+all-features = true
