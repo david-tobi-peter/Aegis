@@ -150,11 +150,33 @@ mod tests {
   use super::*;
   use crate::errors::PasswordError;
 
-  #[test]
-  fn validate_valid_config() {
-    let config = PasswordConfig::default();
+  fn has_uppercase(password: &str) -> bool {
+    password.chars().any(|c| c.is_ascii_uppercase())
+  }
 
-    assert!(config.validate().is_ok());
+  fn has_lowercase(password: &str) -> bool {
+    password.chars().any(|c| c.is_ascii_lowercase())
+  }
+
+  fn has_number(password: &str) -> bool {
+    password.chars().any(|c| c.is_ascii_digit())
+  }
+
+  fn has_symbol(password: &str) -> bool {
+    password.chars().any(|c| "!@#$%^&*()_+-=[]{}|;':\",.<>/?`~".contains(c))
+  }
+
+  #[test]
+  fn validate_default_config() {
+    let config = PasswordConfig::default();
+    let password = config.generate().unwrap();
+
+    assert_eq!(password.len(), config.length);
+
+    assert!(has_uppercase(&password));
+    assert!(has_lowercase(&password));
+    assert!(has_number(&password));
+    assert!(has_symbol(&password));
   }
 
   #[test]
@@ -166,5 +188,51 @@ mod tests {
 
     assert!(validation.is_err());
     assert_eq!(validation.unwrap_err(), PasswordError::LengthTooShort);
+  }
+
+  #[test]
+  fn validate_only_uppercase_and_numbers() {
+    let config = PasswordConfig::default()
+      .with_uppercase(true)
+      .with_lowercase(false)
+      .with_numbers(true)
+      .with_symbols(false);
+
+    let password = config.generate().unwrap();
+
+    assert!(has_uppercase(&password));
+    assert!(!has_lowercase(&password));
+    assert!(has_number(&password));
+    assert!(!has_symbol(&password));
+  }
+
+  #[test]
+  fn validate_only_uppercase() {
+    let config = PasswordConfig::default()
+      .with_uppercase(true)
+      .with_lowercase(false)
+      .with_numbers(false)
+      .with_symbols(false);
+      
+    let password = config.generate().unwrap();
+    assert!(has_uppercase(&password));
+    assert!(!has_lowercase(&password));
+    assert!(!has_number(&password));
+    assert!(!has_symbol(&password));
+  }
+
+  #[test]
+  fn generate_with_only_numbers_and_symbols() {
+    let config = PasswordConfig::default()
+      .with_uppercase(false)
+      .with_lowercase(false)
+      .with_numbers(true)
+      .with_symbols(true);
+
+    let password = config.generate().unwrap();
+    assert!(!has_uppercase(&password));
+    assert!(!has_lowercase(&password));
+    assert!(has_number(&password));
+    assert!(has_symbol(&password));
   }
 }

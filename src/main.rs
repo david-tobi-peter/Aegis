@@ -2,7 +2,7 @@ use password_generator::{types::PasswordConfig};
 
 fn main() {
     let config = PasswordConfig::default()
-        .with_length(15)
+        .with_length(100)
         .with_require_each_type(false)
         .with_uppercase(true)
         .with_symbols(true) 
