@@ -1,8 +1,15 @@
 [package]
 name = "password_generator"
-description = "A secure password generation and management library"
+description = "A secure password generation library"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
+
+license = "MIT OR Apache-2.0"
+documentation = "https://docs.rs/password_generator"
+homepage = "https://github.com/DavidHODs/Aegis/tree/main/password_generator"
+repository = "https://github.com/DavidHODs/Aegis"
+keywords = ["password", "generation", "security", "crypto", "random"]
+categories = ["cryptography", "command-line-utilities"]
 
 [lib]
 name = "password_generator"
