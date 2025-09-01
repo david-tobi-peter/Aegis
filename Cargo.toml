@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-password_generator = { path = "crates/password_generator" }
+aegis-password-generator = { path = "crates/aegis_password_generator" }
 rand = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
@@ -13,7 +13,7 @@ thiserror = { workspace = true }
 resolver = "2"
 members = [
     ".",
-    "crates/password_generator",
+    "crates/aegis_password_generator",
 ]
 
 [workspace.package]

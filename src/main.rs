@@ -1,4 +1,4 @@
-use password_generator::{types::PasswordConfig};
+use aegis_password_generator::{types::PasswordConfig};
 
 fn main() {
     let config = PasswordConfig::default()
