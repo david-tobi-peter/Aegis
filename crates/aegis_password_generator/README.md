@@ -12,17 +12,14 @@ Strict Requirements: Ensure the generated password contains at least one charact
 Battle-tested: Comprehensive tests ensure the integrity and security of the generated passwords.
 
 Installation
-To use aegis-password-generator in your project, add the following line to the [dependencies] section of your Cargo.toml file.
-
-[dependencies]
-aegis-password-generator = "0.1.0"
+To use the latest version of the package, run `cargo add aegis-password-generator`
 
 Usage
 Here is a simple example of how to use the library to generate a password.
 
+```rust
 use aegis_password_generator::types::PasswordConfig;
 
-```rust
 fn main() {
   // Configure a password with a length of 16,
   // including all character types.
@@ -35,14 +32,17 @@ fn main() {
 
   match config.generate() {
     Ok(password) => {
-        println!("Generated password: {}", password);
+      println!("Generated password: {}", password);
     },
     Err(e) => {
-        eprintln!("Error generating password: {}", e);
+      eprintln!("Error generating password: {}", e);
     }
   }
 }
 ```
+
+Documentation
+For full API documentation, please visit the docs.rs page.
 
 License
 This project is licensed under either of the following licenses, at your option:
